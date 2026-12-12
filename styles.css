@@ -256,6 +256,32 @@ h3 {
   box-shadow: var(--shadow);
 }
 
+@media (min-width: 1041px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr);
+    align-items: center;
+    column-gap: clamp(28px, 4vw, 64px);
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 400px;
+    justify-self: end;
+  }
+
+  .profile-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-position: center 20%;
+  }
+
+  .hero-card {
+    left: 0;
+    bottom: 18px;
+    width: calc(100% - 36px);
+  }
+}
+
 .hero-card {
   position: absolute;
   left: 0;
@@ -841,7 +867,14 @@ textarea:focus {
   }
 
   .profile-photo {
-    margin: 0;
+    margin: 0 auto;
+    width: min(100%, 360px);
+    aspect-ratio: 1 / 1;
+    object-position: center 20%;
+  }
+
+  .hero-visual {
+    justify-self: center;
   }
 
   .card-grid,
@@ -905,6 +938,17 @@ textarea:focus {
   .hero-actions .button,
   .button {
     width: 100%;
+  }
+
+  .profile-photo {
+    width: min(100%, 300px);
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    object-position: center 20%;
+  }
+
+  .hero-visual {
+    justify-items: center;
   }
 
   .hero-card {
