@@ -377,6 +377,34 @@ h3 {
   border-radius: 8px;
 }
 
+.career-facts {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-facts li {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.career-facts strong {
+  color: var(--primary-dark);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.career-facts span {
+  color: var(--muted);
+}
+
 .method-list,
 .proof-list,
 .stats,
