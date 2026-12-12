@@ -206,30 +206,24 @@ const proofs = [
   },
 ];
 
-const testimonials = [
+const testimonialGroups = [
   {
-    quote: "실제 업무에 활용할 수 있는 유용한 팁과 활용방법을 많이 알려주셔서 유익했고, 과정을 함께 실습해볼 수 있어서 체득이 된 것 같다.",
-    source: "오산도서관 사서교육 후기",
-  },
-  {
-    quote: "도서관 운영에 유용한 정보가 많아서 유익했습니다.",
-    source: "오산도서관 사서교육 후기",
-  },
-  {
-    quote: "강사님께서 쉽게 내용을 설명해 주셔서 좀 더 수업에 집중할 수 있어서 좋았습니다.",
-    source: "오산도서관 사서교육 후기",
-  },
-  {
-    quote: "챗GPT 강의가 매우 유익합니다. 쓸모를 잘 알려주시네요.",
-    source: "오산도서관 사서교육 후기",
-  },
-  {
-    quote: "평소 챗을 활용하긴 했는데, 훨씬 더 구체적이고 다양하게 활용할 수 있음을 알게 되었어요.",
-    source: "오산도서관 사서교육 후기",
-  },
-  {
-    quote: "도서관에 맞춰 수업을 준비해주셨던 점이 정말 좋았습니다.",
-    source: "오산도서관 사서교육 후기",
+    id: "osan-library",
+    org: "오산도서관",
+    course: "초등·중등 사서교육",
+    highlights: [
+      { value: "41건", label: "초등·중등 사서교육 응답" },
+      { value: "실무 활용", label: "업무 적용 가능성 언급" },
+      { value: "쉬운 설명", label: "초보자 친화적 진행" },
+    ],
+    reviews: [
+      "실제 업무에 활용할 수 있는 유용한 팁과 활용방법을 많이 알려주셔서 유익했고, 과정을 함께 실습해볼 수 있어서 체득이 된 것 같다.",
+      "도서관 운영에 유용한 정보가 많아서 유익했습니다.",
+      "강사님께서 쉽게 내용을 설명해 주셔서 좀 더 수업에 집중할 수 있어서 좋았습니다.",
+      "챗GPT 강의가 매우 유익합니다. 쓸모를 잘 알려주시네요.",
+      "평소 챗을 활용하긴 했는데, 훨씬 더 구체적이고 다양하게 활용할 수 있음을 알게 되었어요.",
+      "도서관에 맞춰 수업을 준비해주셨던 점이 정말 좋았습니다.",
+    ],
   },
 ];
 
@@ -318,12 +312,37 @@ renderCards(
 );
 
 renderCards(
-  "testimonialCards",
-  testimonials,
-  (item) => `
-    <article class="testimonial-card">
-      <p>"${item.quote}"</p>
-    </article>
+  "testimonialGroups",
+  testimonialGroups,
+  (group) => `
+    <div class="testimonial-group" id="review-${group.id}">
+      <div class="testimonial-group-head">
+        <div>
+          <span class="tag">${group.org}</span>
+          <h3>${group.course}</h3>
+        </div>
+      </div>
+      ${
+        group.highlights && group.highlights.length
+          ? `<div class="review-summary" aria-label="${group.org} ${group.course} 설문 요약">
+              ${group.highlights
+                .map((h) => `<div><strong>${h.value}</strong><span>${h.label}</span></div>`)
+                .join("")}
+            </div>`
+          : ""
+      }
+      <div class="testimonial-grid">
+        ${group.reviews
+          .map(
+            (quote) => `
+          <article class="testimonial-card">
+            <p>"${quote}"</p>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
   `
 );
 

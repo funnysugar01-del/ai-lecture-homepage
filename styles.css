@@ -560,9 +560,46 @@ h3 {
   background: var(--soft);
 }
 
+.testimonial-groups {
+  display: grid;
+  gap: 32px;
+}
+
+.testimonial-group {
+  display: grid;
+  gap: 18px;
+}
+
+.testimonial-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.testimonial-group-head .tag {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.testimonial-group-head h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
 .review-summary {
   grid-template-columns: repeat(3, 1fr);
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .review-summary div {
